@@ -1,0 +1,70 @@
+{
+  "plugins": [
+    {
+      "id": "wireguard",
+      "title": "WireGuard",
+      "category": "vpn",
+      "verified": true,
+      "configs": ["network"],
+      "packages": ["wireguard-tools", "luci-proto-wireguard", "luci-app-wireguard"],
+      "ports": [
+        { "port": 51820, "protocol": "udp", "purpose": "tunnel" }
+      ],
+      "unverified": "default ports come from the upstream project"
+    },
+    {
+      "id": "openvpn",
+      "title": "OpenVPN",
+      "category": "vpn",
+      "verified": true,
+      "services": ["openvpn"],
+      "configs": ["openvpn"],
+      "packages": ["openvpn-openssl", "openvpn-mbedtls", "openvpn-wolfssl", "luci-app-openvpn"],
+      "processes": ["openvpn"],
+      "ports": [
+        { "port": 1194, "protocol": "both", "purpose": "tunnel" }
+      ],
+      "unverified": "default ports come from the upstream project"
+    },
+    {
+      "id": "zerotier",
+      "title": "ZeroTier",
+      "category": "vpn",
+      "verified": true,
+      "services": ["zerotier"],
+      "configs": ["zerotier"],
+      "packages": ["zerotier", "luci-app-zerotier"],
+      "processes": ["zerotier-one"],
+      "ports": [
+        { "port": 9993, "protocol": "both", "purpose": "peer connection" }
+      ]
+    },
+    {
+      "id": "frpc",
+      "title": "frp client",
+      "category": "tunnel",
+      "verified": true,
+      "services": ["frpc", "frp"],
+      "configs": ["frpc", "frp"],
+      "packages": ["frpc", "luci-app-frpc"],
+      "processes": ["frpc"],
+      "ports": [
+        { "port": 7400, "protocol": "tcp", "purpose": "admin interface" }
+      ]
+    },
+    {
+      "id": "frps",
+      "title": "frp server",
+      "category": "tunnel",
+      "verified": true,
+      "services": ["frps"],
+      "configs": ["frps"],
+      "packages": ["frps", "luci-app-frps"],
+      "processes": ["frps"],
+      "ports": [
+        { "port": 7000, "protocol": "both", "purpose": "client connection" },
+        { "port": 7500, "protocol": "tcp", "purpose": "dashboard" }
+      ]
+    }
+  ]
+}

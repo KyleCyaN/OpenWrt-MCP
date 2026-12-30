@@ -1,0 +1,8 @@
+/.orchestra/
+/cmake-build-*/
+/build/
+/build-*/
+/.idea/
+/.vs/
+/.vscode/
+*.iml

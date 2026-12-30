@@ -1,0 +1,99 @@
+{
+  "plugins": [
+    {
+      "id": "passwall",
+      "title": "PassWall",
+      "category": "proxy",
+      "verified": true,
+      "services": ["passwall"],
+      "configs": ["passwall"],
+      "packages": ["luci-app-passwall"],
+      "commandMarkers": ["/tmp/etc/passwall/"],
+      "logFiles": ["/tmp/log/passwall.log"]
+    },
+    {
+      "id": "passwall-server",
+      "title": "PassWall Server",
+      "category": "proxy",
+      "verified": true,
+      "services": ["passwall_server"],
+      "configs": ["passwall_server"],
+      "packages": ["luci-app-passwall"]
+    },
+    {
+      "id": "passwall2",
+      "title": "PassWall 2",
+      "category": "proxy",
+      "verified": true,
+      "services": ["passwall2"],
+      "configs": ["passwall2"],
+      "packages": ["luci-app-passwall2"],
+      "commandMarkers": ["/tmp/etc/passwall2/"],
+      "logFiles": ["/tmp/log/passwall2.log"]
+    },
+    {
+      "id": "passwall2-server",
+      "title": "PassWall 2 Server",
+      "category": "proxy",
+      "verified": true,
+      "services": ["passwall2_server"],
+      "configs": ["passwall2_server"],
+      "packages": ["luci-app-passwall2"]
+    },
+    {
+      "id": "openclash",
+      "title": "OpenClash",
+      "category": "proxy",
+      "verified": true,
+      "services": ["openclash"],
+      "configs": ["openclash"],
+      "packages": ["luci-app-openclash"],
+      "commandMarkers": ["/etc/openclash/clash"],
+      "logFiles": ["/tmp/openclash.log", "/tmp/openclash_start.log"],
+      "ports": [
+        { "port": 7890, "protocol": "both", "purpose": "HTTP proxy" },
+        { "port": 7891, "protocol": "both", "purpose": "SOCKS5 proxy" },
+        { "port": 7892, "protocol": "both", "purpose": "redirect" },
+        { "port": 7893, "protocol": "both", "purpose": "mixed proxy" },
+        { "port": 7895, "protocol": "both", "purpose": "TPROXY" },
+        { "port": 7874, "protocol": "both", "purpose": "DNS" },
+        { "port": 9090, "protocol": "tcp", "purpose": "dashboard" }
+      ]
+    },
+    {
+      "id": "ssr-plus",
+      "title": "ShadowSocksR Plus+",
+      "category": "proxy",
+      "verified": true,
+      "services": ["shadowsocksr"],
+      "configs": ["shadowsocksr"],
+      "packages": ["luci-app-shadowsocksr"],
+      "commandMarkers": ["/var/etc/ssrplus/"],
+      "logFiles": ["/var/log/ssrplus.log"],
+      "ports": [
+        { "port": 5335, "protocol": "both", "purpose": "DNS" },
+        { "port": 5333, "protocol": "both", "purpose": "China DNS" }
+      ]
+    },
+    {
+      "id": "vssr",
+      "title": "Hello World (vssr)",
+      "category": "proxy",
+      "verified": true,
+      "services": ["vssr"],
+      "configs": ["vssr"],
+      "packages": ["luci-app-vssr"],
+      "commandMarkers": ["/var/etc/vssr_"],
+      "logFiles": ["/tmp/vssr.log"]
+    },
+    {
+      "id": "v2ray-server",
+      "title": "V2Ray Server",
+      "category": "proxy",
+      "verified": true,
+      "services": ["v2ray_server"],
+      "configs": ["v2ray_server"],
+      "packages": ["luci-app-v2ray-server"]
+    }
+  ]
+}

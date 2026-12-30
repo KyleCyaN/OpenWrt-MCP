@@ -1,0 +1,71 @@
+{
+  "plugins": [
+    {
+      "id": "sqm",
+      "title": "SQM QoS",
+      "category": "qos",
+      "verified": true,
+      "services": ["sqm"],
+      "configs": ["sqm"],
+      "packages": ["sqm-scripts", "luci-app-sqm"]
+    },
+    {
+      "id": "qos",
+      "title": "QoS scripts",
+      "category": "qos",
+      "verified": true,
+      "services": ["qos"],
+      "configs": ["qos"],
+      "packages": ["qos-scripts", "luci-app-qos"]
+    },
+    {
+      "id": "qosify",
+      "title": "QoSify",
+      "category": "qos",
+      "verified": true,
+      "services": ["qosify"],
+      "configs": ["qosify"],
+      "packages": ["qosify"],
+      "processes": ["qosify"]
+    },
+    {
+      "id": "nft-qos",
+      "title": "nft-qos",
+      "category": "qos",
+      "verified": true,
+      "services": ["nft-qos"],
+      "configs": ["nft-qos"],
+      "packages": ["nft-qos", "luci-app-nft-qos"]
+    },
+    {
+      "id": "eqos",
+      "title": "eqos",
+      "category": "qos",
+      "verified": true,
+      "services": ["eqos"],
+      "configs": ["eqos"],
+      "packages": ["luci-app-eqos"]
+    },
+    {
+      "id": "nlbwmon",
+      "title": "nlbwmon",
+      "category": "monitor",
+      "verified": true,
+      "services": ["nlbwmon"],
+      "configs": ["nlbwmon"],
+      "packages": ["nlbwmon", "luci-app-nlbwmon"],
+      "processes": ["nlbwmon"]
+    },
+    {
+      "id": "mwan3",
+      "title": "mwan3",
+      "category": "multiwan",
+      "verified": false,
+      "services": ["mwan3"],
+      "configs": ["mwan3"],
+      "packages": ["mwan3", "luci-app-mwan3"],
+      "commandMarkers": ["/usr/sbin/mwan3track", "/usr/sbin/mwan3rtmon"],
+      "unverified": "process paths"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "plugins": [
+    {
+      "id": "dnsmasq",
+      "title": "dnsmasq",
+      "category": "dns",
+      "verified": true,
+      "services": ["dnsmasq"],
+      "configs": ["dhcp"],
+      "packages": ["dnsmasq", "dnsmasq-full", "dnsmasq-dhcpv6"],
+      "processes": ["dnsmasq"],
+      "ports": [
+        { "port": 53, "protocol": "both", "purpose": "DNS" },
+        { "port": 67, "protocol": "udp", "purpose": "DHCP" }
+      ]
+    },
+    {
+      "id": "smartdns",
+      "title": "SmartDNS",
+      "category": "dns",
+      "verified": true,
+      "services": ["smartdns"],
+      "configs": ["smartdns"],
+      "packages": ["smartdns", "luci-app-smartdns"],
+      "processes": ["smartdns"],
+      "unverified": "listening ports are set by the user"
+    },
+    {
+      "id": "mosdns",
+      "title": "MosDNS",
+      "category": "dns",
+      "verified": true,
+      "services": ["mosdns"],
+      "configs": ["mosdns"],
+      "packages": ["mosdns", "luci-app-mosdns"],
+      "processes": ["mosdns"],
+      "logFiles": ["/var/log/mosdns.log"],
+      "ports": [
+        { "port": 5335, "protocol": "both", "purpose": "DNS" },
+        { "port": 9091, "protocol": "tcp", "purpose": "API" }
+      ]
+    },
+    {
+      "id": "adguardhome",
+      "title": "AdGuard Home",
+      "category": "adblock",
+      "verified": true,
+      "services": ["adguardhome", "AdGuardHome"],
+      "configs": ["adguardhome", "AdGuardHome"],
+      "packages": ["adguardhome", "luci-app-adguardhome"],
+      "processes": ["AdGuardHome"],
+      "ports": [
+        { "port": 3000, "protocol": "tcp", "purpose": "web interface" }
+      ]
+    },
+    {
+      "id": "adbyby",
+      "title": "Adbyby Plus",
+      "category": "adblock",
+      "verified": true,
+      "services": ["adbyby"],
+      "configs": ["adbyby"],
+      "packages": ["adbyby", "luci-app-adbyby-plus"],
+      "commandMarkers": ["/usr/share/adbyby/"],
+      "ports": [
+        { "port": 8118, "protocol": "tcp", "purpose": "HTTP filter" }
+      ]
+    },
+    {
+      "id": "koolproxy",
+      "title": "KoolProxy",
+      "category": "adblock",
+      "verified": false,
+      "services": ["koolproxy"],
+      "configs": ["koolproxy"],
+      "packages": ["koolproxy", "luci-app-koolproxy", "luci-app-koolproxyR"],
+      "processes": ["koolproxy"],
+      "ports": [
+        { "port": 3000, "protocol": "tcp", "purpose": "HTTP filter" }
+      ],
+      "unverified": "package names and process name"
+    }
+  ]
+}

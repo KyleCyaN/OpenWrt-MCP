@@ -1,0 +1,37 @@
+# 架构列表：架构名 QEMU 程序 QEMU CPU，CPU 列写 - 表示不传 -cpu。
+# 共 35 行，按架构名排序。
+aarch64_cortex-a53 qemu-aarch64-static -
+aarch64_cortex-a72 qemu-aarch64-static -
+aarch64_cortex-a76 qemu-aarch64-static -
+aarch64_generic qemu-aarch64-static -
+arm_arm1176jzf-s_vfp qemu-arm-static -
+arm_arm926ej-s qemu-arm-static -
+arm_cortex-a15_neon-vfpv4 qemu-arm-static -
+arm_cortex-a5_vfpv4 qemu-arm-static -
+arm_cortex-a7 qemu-arm-static -
+arm_cortex-a7_neon-vfpv4 qemu-arm-static -
+arm_cortex-a7_vfpv4 qemu-arm-static -
+arm_cortex-a8_vfpv3 qemu-arm-static -
+arm_cortex-a9 qemu-arm-static -
+arm_cortex-a9_neon qemu-arm-static -
+arm_cortex-a9_vfpv3-d16 qemu-arm-static -
+arm_fa526 qemu-arm-static -
+arm_xscale qemu-arm-static -
+armeb_xscale qemu-armeb-static -
+i386_pentium-mmx qemu-i386-static -
+i386_pentium4 qemu-i386-static -
+loongarch64_generic qemu-loongarch64-static -
+mips64_mips64r2 qemu-mips64-static MIPS64R2-generic
+mips64_octeonplus qemu-mips64-static Octeon68XX
+mips64el_mips64r2 qemu-mips64el-static MIPS64R2-generic
+mips_24kc qemu-mips-static -
+mips_mips32 qemu-mips-static -
+mipsel_24kc qemu-mipsel-static -
+mipsel_24kc_24kf qemu-mipsel-static -
+mipsel_74kc qemu-mipsel-static -
+mipsel_mips32 qemu-mipsel-static -
+powerpc64_e5500 qemu-ppc64-static -
+powerpc_464fp qemu-ppc-static -
+powerpc_8548 qemu-ppc-static e500v2_v30
+riscv64_generic qemu-riscv64-static -
+x86_64 native -

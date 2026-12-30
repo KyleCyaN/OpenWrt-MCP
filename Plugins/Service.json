@@ -1,0 +1,67 @@
+{
+  "plugins": [
+    {
+      "id": "ddns",
+      "title": "Dynamic DNS",
+      "category": "ddns",
+      "verified": false,
+      "services": ["ddns"],
+      "configs": ["ddns"],
+      "packages": ["ddns-scripts", "luci-app-ddns"],
+      "commandMarkers": ["/usr/lib/ddns/dynamic_dns_updater.sh"],
+      "unverified": "process path"
+    },
+    {
+      "id": "ddns-go",
+      "title": "DDNS-Go",
+      "category": "ddns",
+      "verified": true,
+      "services": ["ddns-go"],
+      "configs": ["ddns-go"],
+      "packages": ["ddns-go", "luci-app-ddns-go"],
+      "processes": ["ddns-go"],
+      "ports": [
+        { "port": 9876, "protocol": "tcp", "purpose": "web interface" }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "category": "container",
+      "verified": true,
+      "services": ["dockerd", "dockerman"],
+      "configs": ["dockerd"],
+      "packages": ["dockerd", "docker", "luci-app-dockerman"],
+      "processes": ["dockerd"]
+    },
+    {
+      "id": "aria2",
+      "title": "aria2",
+      "category": "download",
+      "verified": true,
+      "services": ["aria2"],
+      "configs": ["aria2"],
+      "packages": ["aria2", "luci-app-aria2"],
+      "processes": ["aria2c"],
+      "ports": [
+        { "port": 6800, "protocol": "tcp", "purpose": "RPC" }
+      ],
+      "unverified": "default ports come from the upstream project"
+    },
+    {
+      "id": "samba4",
+      "title": "Samba",
+      "category": "share",
+      "verified": true,
+      "services": ["samba4"],
+      "configs": ["samba4"],
+      "packages": ["samba4-server", "luci-app-samba4"],
+      "processes": ["smbd", "nmbd"],
+      "ports": [
+        { "port": 445, "protocol": "tcp", "purpose": "SMB" },
+        { "port": 139, "protocol": "tcp", "purpose": "NetBIOS" }
+      ],
+      "unverified": "default ports come from the upstream project"
+    }
+  ]
+}
